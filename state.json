@@ -1,0 +1,21 @@
+{
+  "equity": 10000.0,
+  "peak_equity": 10000.0,
+  "position": {
+    "direction": -1,
+    "entry_price": 3655.0,
+    "entry_time_utc": "2026-12-04T07:00:00+00:00",
+    "entry_time_dhaka": "2026-12-04 13:00",
+    "entry_pred": -0.0011577711343260483
+  },
+  "paused": false,
+  "last_processed_candle": "2026-12-04T07:00:00+00:00",
+  "telegram_offset": 968695795,
+  "trades_closed": 0,
+  "bh_start_price": 3668.10009765625,
+  "started_at": "2026-12-04T06:45:48.873969+00:00",
+  "last_price": 3655.0,
+  "last_pred": -0.0011577711343260483,
+  "last_signal_time": "2026-12-04T07:00:00+00:00",
+  "announced": true
+}

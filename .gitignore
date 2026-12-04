@@ -1,0 +1,13 @@
+# Secrets — the Telegram credentials live in GitHub repo Secrets, never in git
+.env
+
+# Local Python environments / caches
+venv/
+__pycache__/
+*.pyc
+
+# Raw Dukascopy tick downloads (research only, far too large for git)
+raw/
+
+# Logs
+*.log
