@@ -111,6 +111,8 @@ def default_state():
         "last_pred": None,
         "last_signal_time": None,
         "announced": False,
+        "last_run_utc": None,            # heartbeat: when the last run happened
+        "last_run_outcome": None,        # heartbeat: what the last run did
     }
 
 
@@ -354,6 +356,7 @@ def main():
         return 1
     tg = Telegram(token, chat_id)
     state = load_state()
+    state["last_run_utc"] = datetime.now(timezone.utc).isoformat()
     first_run = state["started_at"] is None
     if first_run:
         state["started_at"] = datetime.now(timezone.utc).isoformat()
@@ -399,6 +402,7 @@ def main():
         log("Data refresh failed — exiting cleanly with no trading action.")
         for r in pending_replies:
             tg.send(status_text(state) if isinstance(r, tuple) else r)
+        state["last_run_outcome"] = "data_refresh_failed"
         save_state(state)
         return 0
 
@@ -410,6 +414,7 @@ def main():
     feat = completed.dropna(subset=FEATS).reset_index(drop=True)
     if len(feat) <= TRAIN_N + 10:
         log("Not enough feature rows to train — exiting cleanly.")
+        state["last_run_outcome"] = "not_enough_data"
         save_state(state)
         return 0
     sig = feat.iloc[-1]
@@ -553,6 +558,9 @@ def main():
         else:
             tg.send(r)
 
+    state["last_run_outcome"] = (
+        f"processed {sig_time}" if is_new_candle
+        else f"already_processed {sig_time}")
     save_state(state)
     log(f"Step done. Equity ${mtm_equity(state):,.2f}, "
         f"drawdown {drawdown_pct(state):.2f}%, "
