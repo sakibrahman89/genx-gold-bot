@@ -1,1 +1,73 @@
 .github/workflows/ gold-bot. yml
+name: Gold Paper Trader
+
+# Runs the Genx gold paper-trading bot once per hour.
+# The :07 start (instead of :00) avoids the worst of GitHub's scheduler
+# congestion at the top of the hour. Runs may still start some minutes
+# late under load — harmless for a bot that trades on 1-hour candles,
+# because the trader always evaluates the latest *completed* candle and
+# guards against double-trading in state.json.
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch: # allow manual runs from the Actions tab (testing)
+
+# Needed so the commit-back step can push state updates with GITHUB_TOKEN.
+permissions:
+  contents: write
+
+# Never let two runs overlap: a second run queues instead of racing the
+# first one on state.json.
+concurrency:
+  group: gold-bot
+  cancel-in-progress: false
+
+jobs:
+  trade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # Credentials come from repo Secrets (Settings → Secrets and
+      # variables → Actions). They are written to the .env file the
+      # trader reads, in the same KEY=value format. Secret values are
+      # never written into this YAML or printed in logs.
+      - name: Write .env from secrets
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          printf 'TELEGRAM_BOT_TOKEN=%s\n' "$TELEGRAM_BOT_TOKEN" > .env
+          printf 'TELEGRAM_CHAT_ID=%s\n' "$TELEGRAM_CHAT_ID" >> .env
+
+      - name: Run one paper-trading step
+        run: python paper_trader.py
+
+      # Commit-back serves two purposes:
+      #  1. Persistence — GitHub runner VMs are wiped after every run, so
+      #     state.json, the trade journal and the refreshed price data
+      #     only survive if they are committed back to the repo.
+      #  2. Staying alive — GitHub disables scheduled workflows after 60
+      #     days of repository inactivity. The bot's own hourly commits
+      #     count as activity, so the schedule keeps itself alive.
+      - name: Commit state back
+        run: |
+          git config user.name "Genx Bot"
+          git config user.email "genx-bot@users.noreply.github.com"
+          git add state.json paper_trades.csv data/ || true
+          if git diff --cached --quiet; then
+            echo "No state changes to commit."
+          else
+            git commit -m "bot: hourly state update"
+            git push
+          fi
