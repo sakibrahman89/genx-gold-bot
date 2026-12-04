@@ -1,23 +1,17 @@
 {
-  "equity": 10000.0,
+  "equity": 9625.72790377052,
   "peak_equity": 10000.0,
-  "position": {
-    "direction": -1,
-    "entry_price": 3655.0,
-    "entry_time_utc": "2026-12-04T07:00:00+00:00",
-    "entry_time_dhaka": "2026-12-04 13:00",
-    "entry_pred": -0.0011577711343260483
-  },
+  "position": null,
   "paused": false,
-  "last_processed_candle": "2026-12-04T08:00:00+00:00",
+  "last_processed_candle": "2026-12-04T16:00:00+00:00",
   "telegram_offset": 968695798,
-  "trades_closed": 0,
+  "trades_closed": 1,
   "bh_start_price": 3668.10009765625,
   "started_at": "2026-12-04T06:45:48.873969+00:00",
-  "last_price": 3665.10009765625,
-  "last_pred": -0.0009391371992791173,
-  "last_signal_time": "2026-12-04T08:00:00+00:00",
+  "last_price": 3790.699951171875,
+  "last_pred": 7.20439258829007e-05,
+  "last_signal_time": "2026-12-04T16:00:00+00:00",
   "announced": true,
-  "last_run_utc": "2026-12-04T09:29:32.548969+00:00",
-  "last_run_outcome": "processed 2026-12-04T08:00:00+00:00"
+  "last_run_utc": "2026-12-04T17:54:27.290184+00:00",
+  "last_run_outcome": "processed 2026-12-04T16:00:00+00:00"
 }
