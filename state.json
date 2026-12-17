@@ -9,15 +9,15 @@
     "entry_pred": -0.0005027164739728071
   },
   "paused": false,
-  "last_processed_candle": "2026-12-17T08:00:00+00:00",
+  "last_processed_candle": "2026-12-17T15:00:00+00:00",
   "telegram_offset": 968695798,
   "trades_closed": 3,
   "bh_start_price": 3668.10009765625,
   "started_at": "2026-12-04T06:45:48.873969+00:00",
-  "last_price": 3697.5,
-  "last_pred": -0.0005027164739728071,
-  "last_signal_time": "2026-12-17T08:00:00+00:00",
+  "last_price": 3690.5,
+  "last_pred": -0.0003355243200907485,
+  "last_signal_time": "2026-12-17T15:00:00+00:00",
   "announced": true,
-  "last_run_utc": "2026-12-17T09:39:49.821861+00:00",
-  "last_run_outcome": "processed 2026-12-17T08:00:00+00:00"
+  "last_run_utc": "2026-12-17T16:29:28.839553+00:00",
+  "last_run_outcome": "processed 2026-12-17T15:00:00+00:00"
 }
