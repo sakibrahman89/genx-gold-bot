@@ -3,15 +3,15 @@
   "peak_equity": 10000.0,
   "position": null,
   "paused": false,
-  "last_processed_candle": "2026-12-28T15:00:00+00:00",
+  "last_processed_candle": "2026-12-29T00:00:00+00:00",
   "telegram_offset": 968695798,
   "trades_closed": 5,
   "bh_start_price": 3668.10009765625,
   "started_at": "2026-12-04T06:45:48.873969+00:00",
-  "last_price": 3609.0,
-  "last_pred": -0.00011716381392347033,
-  "last_signal_time": "2026-12-28T15:00:00+00:00",
+  "last_price": 3617.699951171875,
+  "last_pred": -0.00020824708612368137,
+  "last_signal_time": "2026-12-29T00:00:00+00:00",
   "announced": true,
-  "last_run_utc": "2026-12-28T16:30:42.491692+00:00",
-  "last_run_outcome": "processed 2026-12-28T15:00:00+00:00"
+  "last_run_utc": "2026-12-29T01:02:06.738883+00:00",
+  "last_run_outcome": "processed 2026-12-29T00:00:00+00:00"
 }
